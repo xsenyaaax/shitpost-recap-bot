@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "recap-bot"
+version = "0.1.0"
+description = "Telegram group chat summarizer with user context"
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.15",
+    "aiosqlite",
+    "litellm",
+    "pydantic-settings",
+    "structlog",
+    "elevenlabs",
+    "edge-tts",
+]
+
+[project.scripts]
+recap-bot = "recap_bot.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/recap_bot"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
